@@ -99,12 +99,20 @@ def main():
             parser.print_help()
             sys.exit(1)
 
-    logging.baseConfig(filename="pytodo.log", level=loglevel)
+    logging.basicConfig(
+        filename="pytodo.log",
+        level=loglevel,
+        format="{asctime} [{levelname}] -> {message}",
+        style="{",
+        datefmt="%Y-%m-%d %H:%M:%S"
+    )
 
-    match (args):
-        case "add":
-            if args.icon and args.name and args.record:
-                todo.append_record(TODO_CSV, Entry(args.icon, args.name, args.record))
+    logging.info(f"starting pytodo: loglevel->{loglevel}")
+    if args.add:
+        if args.icon and args.name and args.record:
+            logging.info(f"appending to {TODO_CSV}")
+            logging.debug(f"values given:\npath: {TODO_CSV}\nicon: {args.icon}\nname: {args.name}\nrecord: {args.record}")
+            todo.append_entry(TODO_CSV, todo.Entry(args.icon, args.name, args.record))
 
 
 
